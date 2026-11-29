@@ -1,6 +1,6 @@
 # Conduit · Marionette v5
 
-A RealWorld frontend built with **published Marionette 5.1.0**, matching data companions, `@mnjs/html` 1.0.0 templates, `@mnjs/router` 0.2.0, TypeScript, and observable `@mnjs/data` Models/Collections. It implements authentication, global/followed/tag feeds, pagination, profiles, following, favorites, article creation/editing/deletion, Markdown, comments, and settings using the framework-neutral Conduit markup and shared theme.
+A RealWorld frontend built with **published Marionette 5.2.0**, matching data companions, `@mnjs/html` 1.0.0 templates, `@mnjs/router` 0.2.0, TypeScript, and observable `@mnjs/data` Models/Collections. It implements authentication, global/followed/tag feeds, pagination, profiles, following, favorites, article creation/editing/deletion, Markdown, comments, and settings using the framework-neutral Conduit markup and shared theme.
 
 ## Run locally
 
