@@ -1,6 +1,6 @@
 # Ownership and lifecycle
 
-This example uses named Applications for asynchronous workflows, readiness, composition, and cleanup. Views own presentation and local editing. Read alongside the installed [5.2.1 architecture guide](../node_modules/marionette/docs/architecture.md), [records lesson](../node_modules/marionette/docs/records.md), and [composed source](../node_modules/marionette/examples/records/src/records-application.js).
+This example uses named Applications for asynchronous workflows, readiness, composition, and cleanup. Views own presentation and local editing. Read alongside the installed [5.3.0 architecture guide](../node_modules/marionette/docs/architecture.md), [records lesson](../node_modules/marionette/docs/records.md), and [composed source](../node_modules/marionette/examples/records/src/records-application.js).
 
 ## Finding a workflow
 
@@ -33,7 +33,7 @@ The root's native `childApps` field is route-compilation metadata assigned after
 
 ## Why native Applications and `View.extend`?
 
-Both are supported 5.2.1 APIs. This example deliberately uses native Application classes (the root extends Router's `RouteApplication`) for explicit instance-owned models, children, operations, and typed lifecycle methods. It uses `View.extend` and `CollectionView.extend` for declarative templates, Regions, event maps, and concise option inference from a typed `initialize`. The [packaged TypeScript guide](../node_modules/marionette/docs/guides/typescript.md#constructors-instances-options-and-state) documents that inference, including `InstanceType<typeof ViewClass>`.
+Both are supported 5.3.0 APIs. This example deliberately uses native Application classes (the root extends Router's `RouteApplication`) for explicit instance-owned models, children, operations, and typed lifecycle methods. It uses `View.extend` and `CollectionView.extend` for declarative templates, Regions, event maps, and concise option inference from a typed `initialize`. The [packaged TypeScript guide](../node_modules/marionette/docs/guides/typescript.md#constructors-instances-options-and-state) documents that inference, including `InstanceType<typeof ViewClass>`.
 
 Native View subclasses are also valid. Using them uniformly here would require additional option declarations/constructors and careful prototype getters for configuration, without changing ownership. Conversely, Applications could use `.extend`; native classes make their owned instance resources especially visible. This is a local readability convention, not a claim that either syntax is preferred by the framework.
 
@@ -77,7 +77,7 @@ Editor fields include observable saved slug, so the View derives its editing hea
 
 `html` builds template values; it does not own events, requests, child selection, or View lifetimes. Forms use delegated View `events`/`triggers`; article/comment rows use CollectionViews; feature layouts use named Regions. Small tag/tab/pagination lists have no separate observable child lifetime, so template iteration is sufficient.
 
-The only directives are `live` and `unsafeHTML`. Keep `live` on the shared input/textarea helpers and comment composer: it compares the Model value with the actual control property, skips equal writes while typing, and reconciles native DOM changes on the next render even when the Model value has not changed. Plain `.value` bindings compare with the renderer's previous value and miss that last case. Replacing it with `ui` lookups and `onRender` setters would split form synchronization between the template and manual DOM writes. The installed Marionette local-editing guide uses this same binding. Models remain authoritative; delegated input events update the draft.
+This app uses two directives from [HTML 2](../node_modules/@mnjs/html/guide.md), `live` and `unsafeHTML`. Keep `live` on the shared input/textarea helpers and comment composer: it compares the Model value with the actual control property, skips equal writes while typing, and reconciles native DOM changes on the next render even when the Model value has not changed. Plain `.value` bindings compare with the renderer's previous value and miss that last case. Replacing it with `ui` lookups and `onRender` setters would split form synchronization between the template and manual DOM writes. The installed Marionette local-editing guide uses this same binding. Models remain authoritative; delegated input events update the draft.
 
 Keep `unsafeHTML` only inside `markdown`, immediately after Marked and DOMPurify. `ArticleBody` is already the dedicated View owning this rendered content; heading, action bars, and comments are separate Views. A further Markdown View/Region or an `onRender` DOM-fragment insertion would add a placement/update boundary without changing that ownership or removing the need to sanitize. Ordinary user content continues to use escaped expressions. Neither directive replaces Marionette lifecycle management.
 

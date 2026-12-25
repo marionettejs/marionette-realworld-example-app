@@ -1,6 +1,6 @@
 # Conduit · Marionette v5
 
-A RealWorld frontend built with **published Marionette 5.2.1**, matching data companions, `@mnjs/html` 1.0.1 templates, `@mnjs/router` 0.2.0, TypeScript, and observable `@mnjs/data` Models/Collections. It implements authentication, global/followed/tag feeds, pagination, profiles, following, favorites, article creation/editing/deletion, Markdown, comments, and settings using the framework-neutral Conduit markup and shared theme.
+A RealWorld frontend built with **published Marionette 5.3.0**, matching data companions, `@mnjs/html` 2.0.0 templates, `@mnjs/router` 0.3.2, TypeScript, and observable `@mnjs/data` Models/Collections. It implements authentication, global/followed/tag feeds, pagination, profiles, following, favorites, article creation/editing/deletion, Markdown, comments, and settings using the framework-neutral Conduit markup and shared theme.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ npm run build
 npm run preview
 ```
 
-Routing uses the native Navigation API when available. If it is absent or its capability getter throws, bootstrap asynchronously imports `@mnjs/router/history` before constructing the Application. Native clients do not load that History chunk. Both paths require `URLPattern`, `AbortSignal.any`, `Promise.withResolvers`, and `URL.canParse`; History also requires `structuredClone`. No polyfills are installed. Router 0.2.0 reports Chromium, Firefox, and Playwright WebKit coverage with documented native WebKit differences; this application's browser verification remains outstanding.
+Routing uses the native Navigation API when available. If it is absent or its capability getter throws, bootstrap asynchronously imports `@mnjs/router/history` before constructing the Application. Native clients do not load that History chunk. Both paths require `URLPattern`, `AbortSignal.any`, `Promise.withResolvers`, and `URL.canParse`. History also requires `structuredClone`. No polyfills are installed. See the installed Router's [native WebKit differences](node_modules/@mnjs/router/readme.md#known-native-webkit-differences).
 
 The preview serves `dist`. Vite handles direct path links locally. Another host must serve `index.html` for application routes such as `/article/:slug` and `/profile/:username`.
 
@@ -36,6 +36,12 @@ Start with [the ownership guide](docs/architecture.md), then follow:
 Each feature directory separates coordination (`application.ts`) from presentation (`view.ts` or `views.ts`). See [the inheritance-style rationale](docs/architecture.md#why-native-applications-and-viewextend) for the deliberate native Application / `View.extend` convention.
 
 The installed package's `docs/architecture.md`, `docs/records.md`, examples, API references, declarations, ESLint rule, and lookup tool govern this implementation. No v4 APIs, local framework builds, or source aliases are used.
+
+## Marionette skill
+
+After installing dependencies, use `$marionette` in Codex or `/marionette` in Claude Code from this repository. The checked-in project loaders find the installed framework and companion guides. To verify the paths, run `node .agents/skills/marionette/scripts/locate.mjs --project .`.
+
+The loaders in `.agents/skills/marionette` and `.claude/skills/marionette` were installed with `npx marionette@latest skill`. To update them, run `npx marionette@latest skill --refresh` from the repository root and review both copies.
 
 ## Checks
 
