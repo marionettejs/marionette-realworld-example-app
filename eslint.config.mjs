@@ -15,6 +15,10 @@ export default [
   },
   js.configs.recommended,
   ...ts.configs.recommended,
+  {
+    files: ["{.agents,.claude}/skills/marionette/scripts/locate.mjs"],
+    languageOptions: { globals: { console: "readonly", process: "readonly" } },
+  },
   { ...marionette.configs.recommended, files: ["src/**/*.ts"] },
   {
     files: ["**/*.{ts,mjs}"],
